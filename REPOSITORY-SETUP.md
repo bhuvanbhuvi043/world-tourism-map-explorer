@@ -10,7 +10,7 @@ Interactive world tourism map explorer created by Bhuvaneshwaran R for travel ag
 
 ## Website Field
 
-After GitHub Pages is enabled, add:
+Use the GitHub Pages link in the repository Website field.
 
 https://bhuvanbhuvi043.github.io/world-tourism-map-explorer/
 
@@ -23,7 +23,7 @@ travel
  travel-tech
  tourism-map
  interactive-map
- leafletjs
+ openlayers
  javascript
  html-css-javascript
  digital-marketing

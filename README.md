@@ -10,9 +10,11 @@ The project helps users visually explore famous travel destinations across the w
 
 ## 🔗 Live Demo
 
-```text
-https://bhuvanbhuvi043.github.io/world-tourism-map-explorer/
-```
+[**Open the World Tourism Map Explorer**](https://bhuvanbhuvi043.github.io/world-tourism-map-explorer/) · [Explore the Taj Mahal](https://bhuvanbhuvi043.github.io/world-tourism-map-explorer/#place=taj-mahal)
+
+[![Interactive world map with destination photos and travel filters](assets/preview.png)](https://bhuvanbhuvi043.github.io/world-tourism-map-explorer/)
+
+Map made with Natural Earth. See the [photographers and licenses](https://bhuvanbhuvi043.github.io/world-tourism-map-explorer/credits.html).
 
 ---
 
@@ -45,17 +47,19 @@ This project was created to show how travel and tourism businesses can use inter
 ## ✨ Key Features
 
 - 🌍 Interactive world tourism map
-- 📍 140+ curated tourism destinations
+- 📍 All 136 destinations across seven regions
 - 🔎 Search by destination, country, experience, or travel theme
 - 🗂️ Region and category filters
-- 🛰️ Multiple map styles including satellite-style view
+- 🛰️ Light, dark and satellite maps
 - 🎬 Auto-tour mode for screen recording and presentation
-- 🖼️ Destination preview panel
-- 🧭 Google map/street-view style external links
+- 🖼️ Photos, travel seasons and highlights for each destination
+- 🧭 Google Maps, Street View and Wikipedia links
 - 📱 Responsive design for desktop and mobile
-- 🎨 Premium glassmorphism-style tourism UI
-- ⭐ Animated background and visual effects
-- 🧩 Single-file HTML project, easy to host on GitHub Pages
+- ❤️ Saved places in the current browser
+- 🔗 Shareable destination links
+- 🧩 Static site with local overview maps and photos
+
+Select a numbered photo to zoom in, or a pin to open a destination. After searching, press Enter to open the top match. The globe button fits the map to the current selection. Start **Auto tour** to visit your results in order, with controls to pause, go back or skip ahead.
 
 ---
 
@@ -64,9 +68,8 @@ This project was created to show how travel and tourism businesses can use inter
 - HTML5
 - CSS3
 - JavaScript
-- Leaflet.js
-- Leaflet MarkerCluster
-- Open map tile layers
+- OpenLayers and screen-space marker clustering
+- Natural Earth overviews, OpenFreeMap street details and Esri satellite imagery
 - Responsive UI design
 - Tourism destination data structure
 - SEO meta tags
@@ -97,58 +100,32 @@ This type of interactive tourism tool can be useful for:
 2. Open the project folder.
 3. Open `index.html` in your browser.
 
-No build tools are required.
+Keep the scripts and asset folders alongside the HTML file. The overview, destination guide and photos are included. Detailed roads, satellite imagery and external links need an internet connection. The map offers a local fallback and a retry button if a tile service fails.
 
 ```bash
 git clone https://github.com/bhuvanbhuvi043/world-tourism-map-explorer.git
 cd world-tourism-map-explorer
 ```
 
-Then open:
+No build step or API key is required. For a local web server, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local site](http://127.0.0.1:8000/).
 
-```text
-index.html
-```
+The interface lives in `index.html`, `styles.css` and `explore.js`. Rendering and clustering live in `map.js`. Each entry in `places.js` has a permanent slug, coordinates and a photo ID matching `images/{id}.jpg`.
+
+The optional `tools` folder contains the entry point and locked dependencies for rebuilding `vendor/map.js`. Run `npm ci` and `npm run build` inside that folder only when changing the OpenLayers bundle.
+
+To check the explorer with both map providers blocked, run `python tools/smoke.py` with Playwright and its Chromium browser installed. The test covers the desktop and mobile layouts. Pass a deployed site URL as the first argument to check the live version.
 
 ---
 
 ## 🌐 How to Deploy With GitHub Pages
 
-1. Create a new public GitHub repository.
-2. Upload `index.html`, `README.md`, `LICENSE.md`, and `NOTICE.md`.
-3. Go to repository **Settings**.
-4. Click **Pages** from the left sidebar.
-5. Under **Build and deployment**, select **Deploy from a branch**.
-6. Select branch: `main`.
-7. Select folder: `/root`.
-8. Click **Save**.
-9. Wait for GitHub to generate the live site link.
-
----
-
-## 📸 Suggested Screenshots / Video Demo
-
-For LinkedIn and GitHub, add:
-
-- Full hero section screenshot
-- World map screenshot with markers
-- Destination preview screenshot
-- Auto-tour screen recording
-- Mobile responsive screenshot
-
-You can create a folder named:
-
-```text
-assets/screenshots/
-```
-
-and add your images there.
+GitHub Pages publishes the root of `main`. Keep `assets/`, `images/`, `vendor/` and the scripts with `index.html`. Relative paths let the site run under `/world-tourism-map-explorer/`.
 
 ---
 
 ## 💼 Portfolio Note
 
-This is not just a map page. It is a tourism-focused digital marketing concept showing how travel businesses can convert static destination listings into engaging digital experiences.
+This portfolio demo shows how travel businesses can turn a destination list into an interactive guide.
 
 I can build similar custom tools for:
 

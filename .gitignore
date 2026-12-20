@@ -12,3 +12,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Optional bundle build and local browser tests
+node_modules/
+__pycache__/

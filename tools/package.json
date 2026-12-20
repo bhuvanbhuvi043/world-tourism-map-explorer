@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild openlayers.js --bundle --minify --format=iife --global-name=Geo --outfile=../vendor/map.js"
+  },
+  "devDependencies": {
+    "ol": "10.11.0",
+    "esbuild": "0.28.2"
+  }
+}
