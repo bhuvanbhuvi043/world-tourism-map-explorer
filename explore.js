@@ -13,6 +13,10 @@
   } catch { /* Browsers in private mode may disable local storage. */ }
   let selected = null, results = [], savedOnly = false, playing = false, touring = false;
   let tick, messageTimer, typing;
+  let keyboardMode = false;
+  const canHover = matchMedia('(hover: hover)');
+  document.addEventListener('keydown', () => keyboardMode = true, true);
+  document.addEventListener('pointerdown', () => keyboardMode = false, true);
   const categories = {Heritage:'landmark',Adventure:'mountain',Beach:'waves',Island:'tree-palm',City:'building-2',Nature:'trees',
     Wildlife:'paw-print',Romance:'heart',Honeymoon:'heart',Family:'users',Culture:'landmark',Spiritual:'flower-2',
     Wellness:'sprout',Luxury:'gem',Cruise:'ship',India:'map-pin'};
@@ -78,9 +82,9 @@
     button.onclick=()=>openPlace(p);
     heart.onclick=()=>toggleSaved(p);
     syncHeart(heart,p);
-    row.onmouseenter=()=>map.highlight(p);
-    row.onmouseleave=()=>map.highlight(null);
-    button.onfocus=()=>map.highlight(p);
+    row.onpointerenter=e=>{ if (canHover.matches && e.pointerType==='mouse') map.highlight(p); };
+    row.onpointerleave=()=>map.highlight(null);
+    button.onfocus=()=>{ if (keyboardMode) map.highlight(p); };
     button.onblur=()=>map.highlight(null);
     return row;
   }
@@ -209,7 +213,7 @@
       <small class="fine">Street View coverage varies by location.</small>
       <a class="wiki" href="${wiki}" target="_blank" rel="noopener">${icon('book-open')}Read on Wikipedia ${icon('arrow-up-right')}</a>`;
     main.scrollTop=0;
-    if (!duringTour && document.activeElement!==tour) el('back').focus({preventScroll:true});
+    if (!duringTour && keyboardMode) el('back').focus({preventScroll:true});
     map.update(results,p,animate);
     el('step').textContent=(results.indexOf(p)+1)+' of '+results.length;
   }
@@ -219,7 +223,7 @@
     stopTour();
     showList();
     map.update(results,null);
-    el('card-'+old.id)?.querySelector('.view').focus({preventScroll:true});
+    if (keyboardMode) el('card-'+old.id)?.querySelector('.view').focus({preventScroll:true});
   }
   el('back').onclick=back;
   el('saveDetail').onclick=()=>toggleSaved(selected);

@@ -149,7 +149,8 @@ h1 { font-size: 18px; font-weight: 760; letter-spacing: -.45px }
   padding: 9px 13px; box-shadow: var(--shadow); width: max-content; max-width: 200px; pointer-events: none; line-height: 1.2;
 }
 .tip small { color: var(--muted); font-size: 11px; display: block; margin-top: 4px; font-weight: 550 }
-.pin.selected .tip, .pin:hover .tip, .pin:focus-visible .tip, .pin.highlight .tip { display: block }
+.pin.selected .tip, .pin:focus-visible .tip, .pin.highlight .tip { display: block }
+@media (hover: hover) { .pin:hover .tip { display: block } }
 .pin.below .tip { bottom: auto; top: calc(100% + 5px) }
 .floating { position: absolute; display: flex; z-index: 3 }
 .floating button { background: #fff; font-size: 13.5px; white-space: nowrap; flex-shrink: 0; font-weight: 650 }

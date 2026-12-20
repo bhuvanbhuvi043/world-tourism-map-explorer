@@ -65,6 +65,11 @@ def check(browser, width, height):
     find("#search").press("Enter")
     expect(find("#place h2")).to_have_text("Galápagos Islands")
     expect(find(".pin.selected")).to_be_visible()
+    expect(find("#back")).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(find("#card-123 .view")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(find("#place h2")).to_have_text("Galápagos Islands")
     find("#saveDetail").click()
     find("#saved").click()
     expect(find(".card")).to_have_count(1)
@@ -74,7 +79,11 @@ def check(browser, width, height):
     assert "#place=tahiti" in page.url
     assert "-17.6509%2C-149.426" in find("#googleMaps").get_attribute("href")
     assert "-17.6509%2C-149.426" in find("#street").get_attribute("href")
-    find("#back").click()
+    if mobile:
+        find("#back").tap()
+        expect(find(".pin.highlight")).to_have_count(0)
+    else:
+        find("#back").click()
     find("[data-layer=dark]").click()
     find("[data-layer=satellite]").click()
     expect(find("#mapNotice")).to_contain_text("Satellite")
